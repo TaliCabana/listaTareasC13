@@ -1,5 +1,6 @@
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
+import ListaTareas from "./listaTareas";
 
 const FormularioTareas = () => {
   return (
@@ -18,6 +19,7 @@ const FormularioTareas = () => {
           Error al cargar la tarea.
         </Form.Text>
       </Form>
+      <ListaTareas></ListaTareas>
     </section>
   );
 };
