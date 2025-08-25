@@ -8,7 +8,7 @@ useState
 const FormularioTareas = () => {
   const {
   } = useForm ();
-  const [tarea, setTarea] =useState([]) // estado[nombre del state, nombre de la fcion que va a actualizar el state] <- ya que no se puede manipular el state si no es con función; la recomendación como nombre de funcion es set+nombre del state. Luego se invoca al useState y entre () le indicamos con qué valor inicializamos, en este caso es un array y arranca vacío
+  const [tarea, setTarea] =useState([]); // estado[nombre del state, nombre de la fcion que va a actualizar el state] <- ya que no se puede manipular el state si no es con función; la recomendación como nombre de funcion es set+nombre del state. Luego se invoca al useState y entre () le indicamos con qué valor inicializamos, en este caso es un array y arranca vacío
 
   const {
     register,
@@ -24,6 +24,12 @@ const FormularioTareas = () => {
     // Limpiar el formulario
     reset ()
   };
+
+  const borrarTarea = (nombreTarea) => {
+    // creo una variable, y agarro el state de tareas, filtro, y de argumento pongo la fcion en forma de flecha, me invento un nombre que va a representar c/elemento del array, y me voy a quedar con todos estos que sean diferentes al que filtré
+    const tareasFiltradas = tarea.filter((itemTarea)=> itemTarea !== nombreTarea);
+    setTarea(tareasFiltradas)
+  }
 
   return (
     <section>
@@ -45,13 +51,13 @@ const FormularioTareas = () => {
             })}
           />
 
-          <Button variant="primary" type="submit">
+          <Button variant="info" type="submit">
             ➕
           </Button>
         </Form.Group>
         <Form.Text className="text-danger">{errors.tarea?.message}</Form.Text>
       </Form>
-      <ListaTareas tareas={tarea}></ListaTareas> 
+      <ListaTareas tareas={tarea} borrarTarea={borrarTarea}></ListaTareas> 
       {/* props ={state} */}
     </section>
   );
