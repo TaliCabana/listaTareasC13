@@ -2,8 +2,14 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import ListaTareas from "./listaTareas";
 import { useForm } from "react-hook-form";
+import { useState } from "react";
+useState
 
 const FormularioTareas = () => {
+  const {
+  } = useForm ();
+  const [tarea, setTarea] =useState([]) // estado[nombre del state, nombre de la fcion que va a actualizar el state] <- ya que no se puede manipular el state si no es con función; la recomendación como nombre de funcion es set+nombre del state. Luego se invoca al useState y entre () le indicamos con qué valor inicializamos, en este caso es un array y arranca vacío
+
   const {
     register,
     handleSubmit,
@@ -13,6 +19,8 @@ const FormularioTareas = () => {
 
   const posteriorValidacion = (data) => {
     console.log(data);
+    // Guardar la tarea en el array
+    setTarea([...tarea, data.tarea])
     // Limpiar el formulario
     reset ()
   };
@@ -43,7 +51,8 @@ const FormularioTareas = () => {
         </Form.Group>
         <Form.Text className="text-danger">{errors.tarea?.message}</Form.Text>
       </Form>
-      <ListaTareas></ListaTareas>
+      <ListaTareas tareas={tarea}></ListaTareas> 
+      {/* props ={state} */}
     </section>
   );
 };
